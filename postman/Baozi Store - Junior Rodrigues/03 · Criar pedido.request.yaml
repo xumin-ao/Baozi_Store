@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/pedidos"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "clienteId": {{clienteId}},
+      "produtoId": {{produtoId}},
+      "quantidade": 3
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 201", () => pm.response.to.have.status(201));
+      if (pm.response.code === 201) pm.collectionVariables.set("pedidoId", pm.response.json().id);
+    language: text/javascript
+order: 3000

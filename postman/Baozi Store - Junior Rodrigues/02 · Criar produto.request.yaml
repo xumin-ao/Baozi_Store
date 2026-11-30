@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/produtos"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nome": "Baozi de porco",
+      "preco": 8.5,
+      "estoque": true
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 201", () => pm.response.to.have.status(201));
+      if (pm.response.code === 201) pm.collectionVariables.set("produtoId", pm.response.json().id);
+    language: text/javascript
+order: 2000
